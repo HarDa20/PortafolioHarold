@@ -469,3 +469,221 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .titleblock__fields > div { border-left: none; border-top: 1px solid var(--line); }
   .titleblock__fields > div:first-child { border-top: none; }
 }
+
+/* Layout Principal Hero en 2 Columnas */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 380px; /* Columna izquierda flexible, columna derecha fija */
+  gap: 3rem;
+  align-items: center;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Columna Izquierda */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Columna Derecha (Foto) */
+.hero__media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.hero__photo-card {
+  width: 100%;
+  max-width: 360px;
+  background-color: rgba(10, 25, 47, 0.4);
+  border: 1px solid rgba(0, 150, 255, 0.3); /* Borde estilo plano blueprint */
+  padding: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero__photo {
+  width: 100%;
+  height: 420px; /* Altura destacada a la derecha */
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero__photo-tag {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: #8892b0;
+  margin-top: 8px;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+/* Adaptación para Pantallas Menores / Dispositivos Móviles */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr; /* Pasa a una sola columna en pantallas pequeñas */
+    gap: 2rem;
+  }
+  
+  .hero__media {
+    order: -1; /* Opcional: muestra la foto arriba en celulares */
+  }
+
+  .hero__photo {
+    height: 320px;
+  }
+}
+
+/* Grilla de Proyectos */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Tarjeta individual */
+.project-card {
+  background-color: #172a45; /* Fondo oscuro tipo la referencia */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Contenedor de la imagen */
+.project-card__image-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Mantiene la proporción ideal para tus ilustraciones 3D */
+  overflow: hidden;
+  background-color: #0d1527; /* Mismo fondo oscuro de tu tema */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* La imagen dentro de la tarjeta */
+.project-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Muestra la imagen COMPLETA sin recortar bordes */
+  padding: 10px; /* Un pequeño margen interno para que la imagen respire */
+  transition: transform 0.3s ease;
+}
+
+/* Efecto hover elegante al pasar el cursor */
+.project-card:hover .project-card__image {
+  transform: scale(1.04);
+}
+
+/* Cuerpo de la tarjeta */
+.project-card__content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  text-align: center;
+}
+
+.project-card__index {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: #64ffda;
+  margin-bottom: 0.25rem;
+}
+
+.project-card__title {
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.project-card__description {
+  font-size: 0.9rem;
+  color: #8892b0;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.project-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem 0;
+  text-align: center;
+}
+
+.project-card__features li {
+  font-size: 0.85rem;
+  color: #a8b2d1;
+  margin-bottom: 0.4rem;
+}
+
+/* Sección "Problema que resuelve" */
+.project-card__problem {
+  background-color: rgba(10, 25, 47, 0.5);
+  padding: 0.85rem;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+}
+
+.project-card__problem strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.project-card__problem p {
+  font-size: 0.85rem;
+  color: #8892b0;
+  margin: 0;
+}
+
+/* Badges de tecnologías */
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tag {
+  background-color: #233554;
+  color: #64ffda;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+/* Botón GitHub */
+.project-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.6rem 1.2rem;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.project-card__btn:hover {
+  opacity: 0.85;
+}
+
